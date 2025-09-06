@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Art Lovers Club Registration</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: url("https://images.unsplash.com/photo-1501594907352-04cda38ebc29") no-repeat center/cover;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 750px;
+      margin: 40px auto;
+      background: rgba(255,255,255,0.9);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0px 6px 15px rgba(0,0,0,0.2);
+    }
+    h1 {
+      text-align: center;
+      color: #7d3cff;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 2px solid #ccc;
+      font-size: 15px;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #7d3cff;
+      outline: none;
+    }
+    .validation-message {
+      font-size: 13px;
+      color: red;
+      display: none;
+    }
+    button {
+      width: 100%;
+      background: linear-gradient(135deg,#7d3cff,#2e12a6);
+      color: white;
+      padding: 14px;
+      border: none;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: linear-gradient(135deg,#2e12a6,#7d3cff);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 Art Lovers Club</h1>
+    <form id="artForm">
+      <!-- 1 -->
+      <div class="form-group">
+        <label for="fullname">Full Name *</label>
+        <input type="text" id="fullname" required placeholder="Enter your full name">
+        <div id="name-validation" class="validation-message"></div>
+      </div>
+
+      <!-- 2 -->
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" required placeholder="Enter your email">
+        <div id="email-validation" class="validation-message"></div>
+      </div>
+
+      <!-- 3 -->
+      <div class="form-group">
+        <label for="phone">Phone Number *</label>
+        <input type="tel" id="phone" required placeholder="+91-9876543210">
+        <div id="phone-validation" class="validation-message"></div>
+      </div>
+
+      <!-- 4 -->
+      <div class="form-group">
+        <label for="password">Password *</label>
+        <input type="password" id="password" required placeholder="Create a strong password">
+        <div id="password-validation" class="validation-message"></div>
+      </div>
+
+      <!-- 5 -->
+      <div class="form-group">
+        <label for="confirm">Confirm Password *</label>
+        <input type="password" id="confirm" required placeholder="Confirm password">
+        <div id="confirm-validation" class="validation-message"></div>
+      </div>
+
+      <!-- 6 -->
+      <div class="form-group">
+        <label for="portfolio">Portfolio Link</label>
+        <input type="url" id="portfolio" placeholder="https://myartgallery.com">
+      </div>
+
+      <!-- 7 -->
+      <div class="form-group">
+        <label for="file">Upload Artwork (Max 3MB) *</label>
+        <input type="file" id="file" accept="image/*" required>
+        <div id="file-validation" class="validation-message"></div>
+      </div>
+
+      <!-- 8 -->
+      <div class="form-group">
+        <label for="favmedium">Favorite Medium *</label>
+        <select id="favmedium" required>
+          <option value="">--Select--</option>
+          <option>Oil Painting</option>
+          <option>Watercolor</option>
+          <option>Acrylic</option>
+          <option>Sketching</option>
+          <option>Digital Art</option>
+        </select>
+      </div>
+
+      <!-- 9 -->
+      <div class="form-group">
+        <label for="exp">Years of Experience (1-50) *</label>
+        <input type="number" id="exp" min="1" max="50" required>
+        <div id="exp-validation" class="validation-message"></div>
+      </div>
+
+      <!-- 10 -->
+      <div class="form-group">
+        <label for="dob">Birthdate *</label>
+        <input type="date" id="dob" required>
+        <div id="dob-validation" class="validation-message"></div>
+      </div>
+
+      <!-- 11 -->
+      <div class="form-group">
+        <label for="about">Why do you love art? (max 300 chars) *</label>
+        <textarea id="about" rows="4" maxlength="300" required></textarea>
+        <div><span id="count">0</span>/300</div>
+      </div>
+
+      <!-- 12 -->
+      <div class="form-group">
+        <label>Preferred Art Style *</label>
+        <input type="radio" name="style" value="Modern" required> Modern
+        <input type="radio" name="style" value="Classical"> Classical
+        <input type="radio" name="style" value="Abstract"> Abstract
+      </div>
+
+      <!-- 13 -->
+      <div class="form-group">
+        <label>Interested in (Select up to 2)</label><br>
+        <input type="checkbox" name="interests" value="Exhibitions"> Exhibitions
+        <input type="checkbox" name="interests" value="Workshops"> Workshops
+        <input type="checkbox" name="interests" value="Competitions"> Competitions
+      </div>
+
+      <!-- 14 -->
+      <div class="form-group">
+        <label for="favcolor">Pick your favorite color</label>
+        <input type="color" id="favcolor" value="#7d3cff">
+      </div>
+
+      <!-- 15 -->
+      <div class="form-group">
+        <input type="checkbox" id="terms" required> I agree to the terms *
+      </div>
+
+      <button type="submit">Join Club</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("artForm");
+
+    // character counter
+    const about = document.getElementById("about");
+    const count = document.getElementById("count");
+    about.addEventListener("input", () => {
+      count.textContent = about.value.length;
+    });
+
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+
+      let valid = true;
+
+      // Name validation
+      const name = document.getElementById("fullname");
+      if(name.value.trim().length < 3){
+        document.getElementById("name-validation").textContent="Name must be at least 3 characters";
+        document.getElementById("name-validation").style.display="block";
+        valid=false;
+      } else {
+        document.getElementById("name-validation").style.display="none";
+      }
+
+      // Email validation
+      const email = document.getElementById("email").value;
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if(!emailPattern.test(email)){
+        document.getElementById("email-validation").textContent="Invalid email";
+        document.getElementById("email-validation").style.display="block";
+        valid=false;
+      } else {
+        document.getElementById("email-validation").style.display="none";
+      }
+
+      // Phone validation
+      const phone = document.getElementById("phone").value;
+      const phonePattern = /^[0-9]{10}$/;
+      if(!phonePattern.test(phone)){
+        document.getElementById("phone-validation").textContent="Enter 10 digit number";
+        document.getElementById("phone-validation").style.display="block";
+        valid=false;
+      } else {
+        document.getElementById("phone-validation").style.display="none";
+      }
+
+      // Password validation
+      const pass = document.getElementById("password").value;
+      if(pass.length < 6){
+        document.getElementById("password-validation").textContent="Password must be 6+ chars";
+        document.getElementById("password-validation").style.display="block";
+        valid=false;
+      } else {
+        document.getElementById("password-validation").style.display="none";
+      }
+
+      // Confirm password
+      if(pass !== document.getElementById("confirm").value){
+        document.getElementById("confirm-validation").textContent="Passwords do not match";
+        document.getElementById("confirm-validation").style.display="block";
+        valid=false;
+      } else {
+        document.getElementById("confirm-validation").style.display="none";
+      }
+
+      // File validation
+      const file = document.getElementById("file").files[0];
+      if(file && file.size > 3*1024*1024){
+        document.getElementById("file-validation").textContent="File too large (max 3MB)";
+        document.getElementById("file-validation").style.display="block";
+        valid=false;
+      } else {
+        document.getElementById("file-validation").style.display="none";
+      }
+
+      // Experience validation
+      const exp = document.getElementById("exp").value;
+      if(exp < 1 || exp > 50){
+        document.getElementById("exp-validation").textContent="Enter valid years (1-50)";
+        document.getElementById("exp-validation").style.display="block";
+        valid=false;
+      } else {
+        document.getElementById("exp-validation").style.display="none";
+      }
+
+      // DOB validation (must be 13+)
+      const dob = new Date(document.getElementById("dob").value);
+      const age = new Date().getFullYear() - dob.getFullYear();
+      if(age < 13){
+        document.getElementById("dob-validation").textContent="You must be 13+ to join";
+        document.getElementById("dob-validation").style.display="block";
+        valid=false;
+      } else {
+        document.getElementById("dob-validation").style.display="none";
+      }
+
+      if(valid){
+        alert("✅ Registration successful! Welcome to Art Lovers Club 🎨");
+        form.reset();
+        count.textContent = 0;
+      }
+    });
+  </script>
+</body>
+</html>
